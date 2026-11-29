@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darud Live Bakers – Fresh from the oven</title>
+<meta name="description" content="Live bakery menu. Pick your items and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--oven:#1d120c;--ember:#e4572e;--gold:#e8a94a;--bg:#fbf6ee;--panel:#f2e8d8;--text:#2a1a10;--muted:#6d5a4a;--line:#e0d2bd;--price:#a8431c;--wa:#0f7a3e;--waText:#fff;--bar:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150e0a;--panel:#241810;--text:#f5ebdd;--muted:#bba892;--line:#3a2a1e;--price:#f0b35a;--wa:#25c26a;--waText:#06210f;--bar:#241810;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#150e0a;--panel:#241810;--text:#f5ebdd;--muted:#bba892;--line:#3a2a1e;--price:#f0b35a;--wa:#25c26a;--waText:#06210f;--bar:#241810;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+
+header{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 50% 115%,#b5381a 0%,#5a1f10 38%,var(--oven) 72%);color:#fff;text-align:center;padding:30px 20px 40px;border-bottom:4px solid var(--gold)}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;letter-spacing:.12em}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff4b2b;box-shadow:0 0 0 0 rgba(255,75,43,.7);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,75,43,0)}100%{box-shadow:0 0 0 0 rgba(255,75,43,0)}}
+h1{font-family:"Fraunces",Georgia,"Times New Roman",serif;font-weight:900;font-size:clamp(38px,12vw,58px);line-height:1;margin:16px 0 6px}
+h1 span{color:var(--gold)}
+header p{margin:0 auto;max-width:28ch;font-weight:700;opacity:.95}
+.steam{position:absolute;bottom:-10px;width:46px;height:90px;border-radius:50%;background:rgba(255,255,255,.22);filter:blur(16px);opacity:0;animation:rise 5s infinite ease-out}
+.steam:nth-child(1){left:14%}.steam:nth-child(2){left:46%;animation-delay:1.7s}.steam:nth-child(3){right:14%;animation-delay:3.2s}
+@keyframes rise{0%{transform:translateY(20px) scaleX(.8);opacity:0}25%{opacity:.7}100%{transform:translateY(-150px) scaleX(1.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.steam,.dot{animation:none}}
+
+.cats{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:0;border-radius:999px;padding:8px 16px;min-height:42px;font:700 16px "Nunito",system-ui,sans-serif;background:var(--panel);color:var(--text);cursor:pointer}
+.cats button[aria-pressed="true"]{background:var(--ember);color:#fff}
+.cats button:focus-visible,.step button:focus-visible,.wa:focus-visible,.order:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+main{max-width:600px;margin:0 auto;padding:6px 18px}
+.group h2{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:25px;margin:22px 0 2px}
+.item{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tile{grid-row:1/3;width:58px;height:58px;border-radius:14px;background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:32px}
+.top{display:flex;align-items:baseline;gap:8px}
+.name{font-weight:800;font-size:18px}
+.fresh{font-size:11px;font-weight:800;letter-spacing:.06em;background:var(--ember);color:#fff;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:10px}
+.price{font-weight:800;color:var(--price);white-space:nowrap}
+.desc{color:var(--muted);font-size:15px;margin:0}
+.ctl{grid-column:2;display:flex;align-items:center;gap:10px;margin-top:6px}
+.step{display:flex;align-items:center;border:2px solid var(--ember);border-radius:10px}
+.step button{width:44px;height:44px;border:0;background:none;color:var(--text);font:800 22px/1 "Nunito",system-ui,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{min-width:28px;text-align:center;font-weight:800;font-size:18px}
+.wa,.order{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:var(--waText);text-decoration:none;font-weight:800;border-radius:10px}
+.wa{width:46px;height:46px}
+.wa svg,.order svg{width:22px;height:22px;fill:currentColor;flex:none}
+.custom{margin:26px 0 8px;padding:16px;border-radius:14px;background:var(--panel)}
+.custom h3{margin:0 0 4px;font-family:"Fraunces",Georgia,serif;font-size:21px}
+.custom p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.order{min-height:48px;padding:10px 16px;font-size:17px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:600px;margin:0 auto;background:var(--bar);border-top:3px solid var(--ember);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+.bar[hidden]{display:none}
+.sum{font-weight:800;line-height:1.2}.sum small{display:block;color:var(--muted);font-weight:700;font-size:14px}
+.bar .order{flex:1}
+footer{max-width:600px;margin:0 auto;padding:6px 18px 24px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--text);font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <i class="steam"></i><i class="steam"></i><i class="steam"></i>
+  <span class="live"><i class="dot"></i>LIVE · BAKING FRESH</span>
+  <h1>Darud <span>Live</span> Bakers</h1>
+  <p>Baked in front of you. Order hot, straight from the oven.</p>
+</header>
+
+<div class="cats" id="cats" role="group" aria-label="Menu categories"></div>
+<main id="menu"></main>
+
+<main>
+  <div class="custom">
+    <h3>Custom cake or big order?</h3>
+    <p>Birthday, wedding or office party. Tell us the size, flavour and date.</p>
+    <a class="order" id="customLink" href="#" target="_blank" rel="noopener"></a>
+  </div>
+</main>
+
+<footer>Orders open WhatsApp: <a href="https://wa.me/8801619819189">+880 1619-819189</a><br>Prices in Bdt. Fresh items sell out, so we confirm on WhatsApp.</footer>
+
+<div class="bar" id="bar" hidden>
+  <div class="sum" id="sum"></div>
+  <a class="order" id="barOrder" href="#" target="_blank" rel="noopener"></a>
+</div>
+
+<script>
+// To add an item: copy one line, change cat, emoji, name, desc, price. Set fresh:1 for the "HOT" badge.
+var ITEMS=[
+ {cat:"Breads & Buns",e:"🍞",name:"Milk Bread (loaf)",desc:"Soft sandwich loaf, baked daily",price:70,fresh:1},
+ {cat:"Breads & Buns",e:"🥖",name:"Whole Wheat Bread",desc:"Fibre-rich, no fuss",price:90},
+ {cat:"Breads & Buns",e:"🥐",name:"Butter Bun",desc:"Warm, soft and buttery",price:25,fresh:1},
+ {cat:"Breads & Buns",e:"🍩",name:"Cream Bun",desc:"Fluffy bun with sweet cream",price:35},
+ {cat:"Breads & Buns",e:"🧄",name:"Garlic Bread",desc:"Crisp edges, garlic butter",price:80,fresh:1},
+ {cat:"Cakes & Pastry",e:"🎂",name:"Chocolate Truffle Cake (1 lb)",desc:"Rich chocolate layers",price:750},
+ {cat:"Cakes & Pastry",e:"🍰",name:"Black Forest Cake (1 lb)",desc:"Cream, cherry and chocolate",price:650},
+ {cat:"Cakes & Pastry",e:"🍰",name:"Pineapple Pastry",desc:"Light sponge, pineapple cream",price:70},
+ {cat:"Cakes & Pastry",e:"🍫",name:"Chocolate Pastry",desc:"Moist cocoa sponge",price:80},
+ {cat:"Cakes & Pastry",e:"🧁",name:"Red Velvet Cupcake",desc:"Cream cheese frosting",price:90},
+ {cat:"Cookies & Biscuits",e:"🍪",name:"Butter Cookies (200 g)",desc:"Crumbly and sweet",price:160},
+ {cat:"Cookies & Biscuits",e:"🥥",name:"Coconut Biscuit (200 g)",desc:"Crunchy tea-time favourite",price:120},
+ {cat:"Cookies & Biscuits",e:"🍘",name:"Toast Biscuit (250 g)",desc:"Perfect with cha",price:110},
+ {cat:"Savory & Snacks",e:"🥟",name:"Chicken Patty",desc:"Flaky crust, spiced filling",price:50,fresh:1},
+ {cat:"Savory & Snacks",e:"🌯",name:"Vegetable Roll",desc:"Crisp outside, soft inside",price:40,fresh:1},
+ {cat:"Savory & Snacks",e:"🍔",name:"Chicken Burger",desc:"Fresh bun, crispy chicken",price:120},
+ {cat:"Savory & Snacks",e:"🥪",name:"Egg Sandwich",desc:"Soft bread, creamy egg",price:70},
+ {cat:"Savory & Snacks",e:"🧀",name:"Cheese Puff",desc:"Layered, golden and cheesy",price:60,fresh:1}
+];
+var WA="8801619819189";
+var ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.45 15.07L2 22l5.07-1.55A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3 .92.98-2.93-.2-.31a8.2 8.2 0 1 1 6.7 3.64Zm4.5-6.1c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.78.96-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.36-1.69c-.14-.25 0-.38.1-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.47-.28Z"/></svg>';
+var qty=ITEMS.map(function(){return 0}),ui=[],groups={};
+
+function link(items){
+  var t=0,l=items.map(function(x){var s=ITEMS[x.i].price*x.q;t+=s;return "- "+ITEMS[x.i].name+" x"+x.q+" = Bdt "+s});
+  return "https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Darud Live Bakers, I would like to order:\n"+l.join("\n")+"\nTotal: Bdt "+t);
+}
+function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+var menu=document.getElementById("menu"),cats=document.getElementById("cats"),names=["All"];
+ITEMS.forEach(function(it,i){
+  if(!groups[it.cat]){names.push(it.cat);var g=E("section","group");g.appendChild(E("h2",null,it.cat));groups[it.cat]=g;menu.appendChild(g)}
+  var d=E("div","item"),top=E("div","top");
+  d.appendChild(E("div","tile",it.e));
+  top.appendChild(E("span","name",it.name));
+  if(it.fresh)top.appendChild(E("span","fresh","HOT"));
+  top.appendChild(E("span","dots"));top.appendChild(E("span","price","Bdt "+it.price));
+  var info=E("div");info.appendChild(top);info.appendChild(E("p","desc",it.desc));
+  d.appendChild(info);
+  var c=E("div","ctl"),s=E("div","step"),m=E("button",null,"\u2212"),n=E("output",null,"0"),p=E("button",null,"+");
+  m.type=p.type="button";m.setAttribute("aria-label","Remove one "+it.name);p.setAttribute("aria-label","Add one "+it.name);
+  s.appendChild(m);s.appendChild(n);s.appendChild(p);
+  var w=E("a","wa");w.innerHTML=ICON;w.target="_blank";w.rel="noopener";w.setAttribute("aria-label","Order "+it.name+" on WhatsApp");
+  c.appendChild(s);c.appendChild(w);d.appendChild(c);groups[it.cat].appendChild(d);
+  m.onclick=function(){if(qty[i]>0){qty[i]--;upd()}};
+  p.onclick=function(){if(qty[i]<20){qty[i]++;upd()}};
+  ui[i]={n:n,m:m,w:w};
+});
+
+names.forEach(function(nm,k){
+  var b=E("button",null,nm);b.type="button";b.setAttribute("aria-pressed",k===0);
+  b.onclick=function(){
+    Array.prototype.forEach.call(cats.children,function(x){x.setAttribute("aria-pressed",x===b)});
+    Object.keys(groups).forEach(function(g){groups[g].hidden=!(nm==="All"||nm===g)});
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+  cats.appendChild(b);
+});
+
+var bar=document.getElementById("bar"),sum=document.getElementById("sum"),bo=document.getElementById("barOrder");
+bo.innerHTML=ICON+"<span>Order on WhatsApp</span>";
+var cl=document.getElementById("customLink");cl.innerHTML=ICON+"<span>Chat about a custom order</span>";
+cl.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Darud Live Bakers, I want to ask about a custom cake / big order.");
+
+function upd(){
+  var all=[],c=0,t=0;
+  ITEMS.forEach(function(it,i){
+    ui[i].n.textContent=qty[i];ui[i].m.disabled=qty[i]===0;
+    ui[i].w.href=link([{i:i,q:Math.max(1,qty[i])}]);
+    if(qty[i]>0){all.push({i:i,q:qty[i]});c+=qty[i];t+=it.price*qty[i]}
+  });
+  if(!c){bar.hidden=true;return}
+  bar.hidden=false;
+  sum.innerHTML=c+(c===1?" item":" items")+"<small>Total: Bdt "+t+"</small>";
+  bo.href=link(all);
+}
+upd();
+</script>
+</body>
+</html>
